@@ -14,36 +14,34 @@ const mimeTypes = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.pdf': 'application/pdf',
   '.ico': 'image/x-icon',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
 };
 
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(
-    new URL(req.url, `http://${req.headers.host}`).pathname
+    new URL(req.url, 'http://localhost').pathname
   );
 
-  const requestedPath = path.resolve(
-    DIST_DIR,
-    `.${pathname}`
-  );
+  const safePath = path.resolve(DIST_DIR, `.${pathname}`);
 
-  if (!requestedPath.startsWith(DIST_DIR + path.sep) &&
-      requestedPath !== path.join(DIST_DIR, 'index.html')) {
+  if (!safePath.startsWith(DIST_DIR + path.sep) &&
+      safePath !== path.join(DIST_DIR, 'index.html')) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
 
-  const filePath = fs.existsSync(requestedPath) &&
-    fs.statSync(requestedPath).isFile()
-    ? requestedPath
-    : path.join(DIST_DIR, 'index.html');
+  const filePath =
+    fs.existsSync(safePath) && fs.statSync(safePath).isFile()
+      ? safePath
+      : path.join(DIST_DIR, 'index.html');
 
   fs.readFile(filePath, (err, content) => {
     if (err) {
-      res.writeHead(500);
-      return res.end('Unable to load application');
+      res.writeHead(404);
+      return res.end('File not found');
     }
 
     const contentType =
