@@ -6,7 +6,8 @@ import Footer from "../Component/Footer";
 const EventDetails = () => {
   const { id } = useParams();
 
-  const event = events[Number(id)];
+  // Older links used the position in the list instead of the id
+  const event = events.find((e) => e.id === Number(id)) ?? events[Number(id)];
 
   if (!event) {
     return (

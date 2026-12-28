@@ -143,10 +143,10 @@ const Events = () => {
           }`}
         >
           {" "}
-          {filteredEvents.map((event, index) => (
+          {filteredEvents.map((event) => (
             <Link
               key={event.id}
-              to={`/event-details/${index}`}
+              to={`/event-details/${event.id}`}
               className="border rounded-lg p-4 hover:shadow-md flex flex-col h-full"
             >
               <div className="relative w-full aspect-[16/9] overflow-hidden rounded-lg mb-3">
