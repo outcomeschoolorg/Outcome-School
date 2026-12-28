@@ -21,14 +21,17 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  const pathname = decodeURIComponent(
-    new URL(req.url, 'http://localhost').pathname
-  );
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  } catch {
+    res.writeHead(400);
+    return res.end('Bad request');
+  }
 
   const safePath = path.resolve(DIST_DIR, `.${pathname}`);
 
-  if (!safePath.startsWith(DIST_DIR + path.sep) &&
-      safePath !== path.join(DIST_DIR, 'index.html')) {
+  if (safePath !== DIST_DIR && !safePath.startsWith(DIST_DIR + path.sep)) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
@@ -47,7 +50,10 @@ const server = http.createServer((req, res) => {
     const contentType =
       mimeTypes[path.extname(filePath)] || 'application/octet-stream';
 
-    res.writeHead(200, { 'Content-Type': contentType });
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'X-Content-Type-Options': 'nosniff',
+    });
     res.end(content);
   });
 });

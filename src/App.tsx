@@ -69,6 +69,7 @@ import Workshops from "./Pages/Workshops";
 import StrategicAdvisoryCouncil from "./Pages/StrategicAdvisoryCouncil";
 import Careersignal from "./Pages/careersignal";
 import CertificateList from "./Pages/Certificates";
+import NotFound from "./Pages/NotFound";
 const App = () => {
   return (
     <>
@@ -126,8 +127,6 @@ const App = () => {
           />
           <Route path="/game-development" element={<GameDevelopment />} />
           <Route path="/game-programming" element={<GameProgramming />} />
-          <Route path="/frontend-development" element={<FrontEnd />} />
-          <Route path="/full-stack-development" element={<FullStack />} />
           <Route path="/python-foundations" element={<PythonFoundations />} />
           <Route path="/ml-fundamentals" element={<MLFundamentals />} />
           <Route path="/llms-systems" element={<LLMSSystems />} />
@@ -200,6 +199,7 @@ const App = () => {
           />
           <Route path="/careersignal" element={<Careersignal />} />
           <Route path="/certifications" element={<CertificateList />}></Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>
 
